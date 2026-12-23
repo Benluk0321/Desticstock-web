@@ -1,0 +1,6 @@
+{
+  "name": "DenticStock ERP",
+  "description": "Sistema ERP de control de inventario, lotes, proveedores e IA inteligente para clínicas y depósitos dentales.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

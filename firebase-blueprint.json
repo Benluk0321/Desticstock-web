@@ -1,0 +1,427 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated Google user profile and active DenticStock ERP workspace role.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Authentication UID matching the document path."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "User Google account email."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown across PC and Smartphone ERP sessions."
+        },
+        "activeRole": {
+          "type": "string",
+          "enum": ["ADMIN", "VENDEDOR", "CONDUCTOR", "BODEGUERO"],
+          "description": "Active operational profile mode."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional Google profile photo URL."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "email", "displayName", "activeRole", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Dental supply SKU with pricing, clinical description, lot, expiration date, and real-time stock.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Product name."
+        },
+        "description": {
+          "type": "string",
+          "description": "Clinical and commercial description visible to sellers and warehouse staff."
+        },
+        "category": {
+          "type": "string",
+          "description": "Dental specialty category."
+        },
+        "stock": {
+          "type": "integer",
+          "description": "Current stock quantity in units."
+        },
+        "minStock": {
+          "type": "integer",
+          "description": "Minimum stock threshold before triggering stockout risk."
+        },
+        "unit": {
+          "type": "string",
+          "description": "Presentation unit (e.g., Caja 50 tubos, Jeringa 4g)."
+        },
+        "price": {
+          "type": "number",
+          "description": "Public sales price."
+        },
+        "cost": {
+          "type": "number",
+          "description": "Unit purchase cost."
+        },
+        "lot": {
+          "type": "string",
+          "description": "Batch or LOT code for traceability."
+        },
+        "expiry": {
+          "type": "string",
+          "description": "Expiration date in YYYY-MM-DD format."
+        },
+        "location": {
+          "type": "string",
+          "description": "Physical warehouse shelf or refrigeration location."
+        },
+        "supplier": {
+          "type": "string",
+          "description": "Primary dental supplier name."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "name",
+        "description",
+        "category",
+        "stock",
+        "minStock",
+        "unit",
+        "price",
+        "cost",
+        "lot",
+        "expiry",
+        "location",
+        "supplier",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Supplier": {
+      "title": "Supplier",
+      "description": "Dental laboratory or distributor contact.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Supplier company name."
+        },
+        "contact": {
+          "type": "string",
+          "description": "Account executive name."
+        },
+        "email": {
+          "type": "string",
+          "description": "Order email address."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Direct phone number."
+        },
+        "category": {
+          "type": "string",
+          "description": "Specialty line supplied."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["name", "contact", "email", "phone", "category", "createdAt", "updatedAt"]
+    },
+    "RouteStop": {
+      "title": "RouteStop",
+      "description": "Delivery route sheet stop imported from Excel or created in ERP with driver status and photo proof.",
+      "type": "object",
+      "properties": {
+        "sequence": {
+          "type": "integer",
+          "description": "Ordered stop number on the route sheet."
+        },
+        "clientName": {
+          "type": "string",
+          "description": "Dental clinic or customer name."
+        },
+        "address": {
+          "type": "string",
+          "description": "Street address for Google Maps navigation."
+        },
+        "city": {
+          "type": "string",
+          "description": "City or district."
+        },
+        "contactName": {
+          "type": "string",
+          "description": "Recipient contact name."
+        },
+        "contactPhone": {
+          "type": "string",
+          "description": "Recipient contact phone."
+        },
+        "itemsSummary": {
+          "type": "string",
+          "description": "Summary of dental supplies included in the shipment."
+        },
+        "driverName": {
+          "type": "string",
+          "description": "Assigned driver name."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["PENDIENTE", "EN_RUTA", "ENTREGADO", "INCIDENCIA"],
+          "description": "Shipment delivery state."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Delivery notes or incident remarks."
+        },
+        "photoBase64": {
+          "type": "string",
+          "description": "Optional compressed JPEG Base64 proof-of-delivery photo synced across PC and Smartphone."
+        },
+        "latitude": {
+          "type": "number",
+          "description": "Optional destination latitude."
+        },
+        "longitude": {
+          "type": "number",
+          "description": "Optional destination longitude."
+        },
+        "deliveredAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Optional server timestamp set via FieldValue.serverTimestamp() when delivered."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "sequence",
+        "clientName",
+        "address",
+        "city",
+        "contactName",
+        "contactPhone",
+        "itemsSummary",
+        "driverName",
+        "status",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StockAlert": {
+      "title": "StockAlert",
+      "description": "Stockout or lot expiration alert raised by Seller, Warehouse, or Admin and synced in real time.",
+      "type": "object",
+      "properties": {
+        "productId": {
+          "type": "string",
+          "description": "Related product document ID."
+        },
+        "productName": {
+          "type": "string",
+          "description": "Product name snapshot."
+        },
+        "lot": {
+          "type": "string",
+          "description": "Product LOT code."
+        },
+        "expiry": {
+          "type": "string",
+          "description": "Product expiration date."
+        },
+        "currentStock": {
+          "type": "integer",
+          "description": "Stock level when alert was triggered."
+        },
+        "minStock": {
+          "type": "integer",
+          "description": "Minimum stock threshold."
+        },
+        "alertType": {
+          "type": "string",
+          "enum": ["QUIEBRE_STOCK", "STOCK_BAJO", "PROXIMO_VENCIMIENTO", "VENCIDO"],
+          "description": "Type of stock or expiration alert."
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["CRITICA", "ALTA", "MEDIA"],
+          "description": "Urgency severity level."
+        },
+        "message": {
+          "type": "string",
+          "description": "Alert description and recommended action."
+        },
+        "reportedByRole": {
+          "type": "string",
+          "enum": ["ADMIN", "VENDEDOR", "CONDUCTOR", "BODEGUERO"],
+          "description": "Role that generated the alert."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ACTIVA", "RESUELTA"],
+          "description": "Alert lifecycle status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "productId",
+        "productName",
+        "lot",
+        "expiry",
+        "currentStock",
+        "minStock",
+        "alertType",
+        "severity",
+        "message",
+        "reportedByRole",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WarehouseOrder": {
+      "title": "WarehouseOrder",
+      "description": "Replenishment, dispatch picking, or lot adjustment order generated from Warehouse or Admin.",
+      "type": "object",
+      "properties": {
+        "orderCode": {
+          "type": "string",
+          "description": "Human-readable order code (e.g., ORD-2026-001)."
+        },
+        "orderType": {
+          "type": "string",
+          "enum": ["REPOSICION", "DESPACHO", "AJUSTE_LOTE"],
+          "description": "Type of warehouse operation."
+        },
+        "productName": {
+          "type": "string",
+          "description": "Target product name."
+        },
+        "lot": {
+          "type": "string",
+          "description": "Batch or LOT code."
+        },
+        "quantity": {
+          "type": "integer",
+          "description": "Requested quantity."
+        },
+        "targetDestination": {
+          "type": "string",
+          "description": "Supplier name or delivery route client."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Operational instructions."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["PENDIENTE", "EN_PROCESO", "COMPLETADO"],
+          "description": "Order completion status."
+        },
+        "createdByRole": {
+          "type": "string",
+          "enum": ["ADMIN", "VENDEDOR", "CONDUCTOR", "BODEGUERO"],
+          "description": "Role that generated the order."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "orderCode",
+        "orderType",
+        "productName",
+        "lot",
+        "quantity",
+        "targetDestination",
+        "notes",
+        "status",
+        "createdByRole",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profile and active role preference."
+    },
+    "/users/{userId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "User-scoped dental inventory products synced across PC and Smartphone."
+    },
+    "/users/{userId}/suppliers/{supplierId}": {
+      "schema": { "$ref": "#/entities/Supplier" },
+      "description": "User-scoped dental suppliers and distributors."
+    },
+    "/users/{userId}/routeStops/{stopId}": {
+      "schema": { "$ref": "#/entities/RouteStop" },
+      "description": "User-scoped delivery route stops imported from Excel with live driver status and proof photo."
+    },
+    "/users/{userId}/stockAlerts/{alertId}": {
+      "schema": { "$ref": "#/entities/StockAlert" },
+      "description": "User-scoped real-time stockout and expiration alerts."
+    },
+    "/users/{userId}/warehouseOrders/{orderId}": {
+      "schema": { "$ref": "#/entities/WarehouseOrder" },
+      "description": "User-scoped warehouse replenishment and dispatch orders."
+    }
+  }
+}
